@@ -3,11 +3,12 @@ from app.Cadastro_Usuario.Cadastro_usuario import *
 from app.Biblioteca.Biblioteca import *
 from time import sleep
 
+biblioteca = Biblioteca()
 
 def main():
     while True:
         print("=" * 30)
-        print("1 -Cadastro Livro")
+        print("1 - Cadastro Livro")
         print("2 - Biblioteca")
         print("3 - Cadastro Usuario")
         print("4 - Emprestimo")
@@ -20,7 +21,6 @@ def main():
             break
 
         if Escolha == "1":
-            print("==Você está cadastrando um livro==")
 
             while True:
                 print("==========CADASTRO DE LIVRO==========")
@@ -37,13 +37,16 @@ def main():
                     Autor = input("Digite o Autor: ")
                     Ano = input("Digite o Ano: ")
                     Pg = input("Digite as Páginas: ")
-                    Ide_input = input(
-                        "ID (opcional - aperte enter para pular: )")
 
-                    Ide = int(Ide_input) if Ide_input else None
+                    livro = Livro(Titulo, Autor, Ano, Pg)
 
-                    livro = Livro(Titulo, Autor, Ano, Pg, Ide)
+                    biblioteca.cadastrar_livro(livro)
+
                     print("\n=====================================\n")
+
+                if op_interna == "2":
+                    for item in biblioteca.livro:
+                        print(item.titulo, "-", item.autor)
 
         elif Escolha == "2":
             print("==Você acessou a biblioteca==")

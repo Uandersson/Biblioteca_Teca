@@ -7,8 +7,8 @@ class Biblioteca:
         self.emprestimos = []
         self.proximo_ID = 1
 
-    def cadastrar_livro(self, titulo, autor, ano, pg):
-        livro = Livro(self.proximo_ID, titulo, autor, ano, pg)
+    def cadastrar_livro(self, livro):
+        id.livros = self.proximo_ID
         self.livros.append(livro)
         self.proximo_ID += 1
 
