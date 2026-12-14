@@ -8,13 +8,14 @@ class Biblioteca:
         self.proximo_ID = 1
 
     def cadastrar_livro(self, livro):
-        id.livros = self.proximo_ID
+        livro.id = self.proximo_ID
         self.livros.append(livro)
         self.proximo_ID += 1
 
     def listar_livros(self):
-        for i in self.livros:
-            print(f"Livros: ")
+        for livro in self.livros:
+            livro.informacao_livro()
 
     def buscar_livros(self):
-        pass 
+        for item in self.livros:
+            print(item.id, "-", item.titulo)

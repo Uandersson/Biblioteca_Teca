@@ -15,7 +15,7 @@ def main():
         print("5 - Sair")
         print("=" * 30)
 
-        Escolha = input("Escolha uma opção: ")
+        Escolha = input("\nEscolha uma opção: ")
         sleep(0.5)
         if Escolha == "5":
             break
@@ -23,13 +23,13 @@ def main():
         if Escolha == "1":
 
             while True:
-                print("==========CADASTRO DE LIVRO==========")
+                print("\n==========CADASTRO DE LIVRO==========")
                 print("1 - Cadastrar um Livro: ")
                 print("2 - Informações do Livro: ")
                 print("3 - Disponibilidade do Livro: ")
-                print("4 -Sair: ")
+                print("4 - Sair: ")
 
-                op_interna = input("Escolha uma opção: ")
+                op_interna = input("\nEscolha uma opção: ")
 
                 if op_interna == "1":
                     print("\n==========CADASTRAR==========\n")
@@ -44,9 +44,15 @@ def main():
 
                     print("\n=====================================\n")
 
-                if op_interna == "2":
-                    for item in biblioteca.livro:
+                elif op_interna == "2":
+                    for item in biblioteca.livros:
                         print(item.titulo, "-", item.autor)
+
+                elif op_interna == "3":
+                    livro.consul_disponi()
+
+                else:
+                    break
 
         elif Escolha == "2":
             print("==Você acessou a biblioteca==")
@@ -56,11 +62,21 @@ def main():
                 print("2 - Buscar Livros: ")
                 print("3 -Sair: ")
 
-                Escolha = input("Escolha uma opção: ")
+                Escolha = input("\nEscolha uma opção: ")
                 sleep(0.5)
 
-                if Escolha == "3":
+
+
+                if Escolha == "1":
+                    biblioteca.listar_livros()
+
+                elif Escolha == "2":
+                    biblioteca.buscar_livros()
+
+                else:
                     break
+
+            
 
 
 if __name__ == "__main__":
