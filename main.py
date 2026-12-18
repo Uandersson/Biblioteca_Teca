@@ -65,8 +65,6 @@ def main():
                 Escolha = input("\nEscolha uma opção: ")
                 sleep(0.5)
 
-
-
                 if Escolha == "1":
                     biblioteca.listar_livros()
 

@@ -14,9 +14,19 @@ class Livro:
     def informacao_livro(self):
         print("\n===========DADOS DOS LIVROS===========")
         print(f"Id : {self.id}")
-        print(f"Nome : {self.titulo}")
+        print(f"Titulo : {self.titulo}")
         print(f"Autor : {self.autor}")
         print(f"Ano : {self.ano}")
         print(f"Páginas : {self.paginas}")
         print(f"Disponibilidade : {self.disponibilidade}")
         print("\n=====================================\n")
+
+    def vira_dict(self):
+        return {
+            "Id":self.id,
+            "Titulo":self.titulo,
+            "Autor":self.autor,
+            "Ano":self.ano,
+            "Paginas":self.paginas,
+            "Disponibilidade":self.disponibilidade
+        }
