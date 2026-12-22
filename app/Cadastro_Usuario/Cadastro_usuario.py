@@ -18,3 +18,13 @@ class Usuario:
 
     def consultar_emprestimo(self):
         pass
+
+    def user_dict(self):
+        return{
+            "Id":self.id,
+            "Nome":self.nome,
+            "Idade":self.idade,
+            "E-mail":self.email,
+            "Telefone":self.telefone,
+            "Endereco":self.endereco
+        }

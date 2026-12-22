@@ -2,8 +2,9 @@ from app.Cadastro_Livro.Cadastro_livro import *
 from app.Cadastro_Usuario.Cadastro_usuario import *
 from app.Biblioteca.Biblioteca import *
 from time import sleep
-
 biblioteca = Biblioteca()
+cad_usuario = Usuario()
+
 
 def main():
     while True:
@@ -62,18 +63,32 @@ def main():
                 print("2 - Buscar Livros: ")
                 print("3 -Sair: ")
 
-                Escolha = input("\nEscolha uma opção: ")
+                op_interna = input("\nEscolha uma opção: ")
                 sleep(0.5)
 
-                if Escolha == "1":
+                if op_interna == "1":
                     biblioteca.listar_livros()
 
-                elif Escolha == "2":
+                elif op_interna == "2":
                     biblioteca.buscar_livros()
 
                 else:
                     break
 
+        elif Escolha == "3":
+
+            while True:
+                print("==========CADASTRO DE USUÁRIO==========")
+                print("1 = Cadastrar Usuário: ")
+                print("2 = Informação do Usuário: ")
+                print("3 = Consultar Empréstimos: ")
+                print("4 = Consultar Empréstimos: ")
+
+                op_interna = input("Escolha sua opção: ")
+
+
+
+i
             
 
 
