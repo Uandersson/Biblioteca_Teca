@@ -2,8 +2,9 @@ from app.Cadastro_Livro.Cadastro_livro import *
 from app.Cadastro_Usuario.Cadastro_usuario import *
 from app.Biblioteca.Biblioteca import *
 from time import sleep
+
 biblioteca = Biblioteca()
-cad_usuario = Usuario()
+cadUsuario = Usuario()
 
 
 def main():
@@ -82,14 +83,33 @@ def main():
                 print("1 = Cadastrar Usuário: ")
                 print("2 = Informação do Usuário: ")
                 print("3 = Consultar Empréstimos: ")
-                print("4 = Consultar Empréstimos: ")
+                print("4 = Sair: ")
 
                 op_interna = input("Escolha sua opção: ")
 
+                if op_interna == "1":
+                    print("\n==========CADASTRAR==========\n")
+                    Nome = input("Digite seu nome: ")
+                    Idade = input("Digite sua idade: ")
+                    Email = input("Digite seu e-mail: ")
+                    Telefone = input("Digite seu telefone: ")
+                    Endereco = input("Digite seu endereço: ")
+
+                    user = Usuario(Nome, Idade, Email, Telefone, Endereco)
+
+                    biblioteca.cadastrar_usuario(user)
+
+                    print("\n=====================================\n")
+
+                elif op_interna == "2":
+                    cadUsuario.informacao_usuario()
 
 
-i
-            
+                elif op_interna == "3":
+                    cadUsuario.consultar_emprestimo()
+
+                else:
+                    break
 
 
 if __name__ == "__main__":

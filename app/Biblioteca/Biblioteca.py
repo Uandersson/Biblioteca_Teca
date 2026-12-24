@@ -20,6 +20,13 @@ class Biblioteca:
         self.salvar_livro() 
 
 
+    def cadastrar_usuario(self, usuario):
+        usuario.id = self.proximo_ID_user
+        self.usuarios.append(usuario)
+        self.proximo_ID_user += 1
+        self.salvar_user() 
+
+
     def carregar_livro(self):
         try:    
             with open("biblioteca.json", "r", encoding="utf-8") as arquivo:
@@ -37,7 +44,7 @@ class Biblioteca:
             with open("usuarios.json", "r", encoding="utf-8") as arquivo:
                 dados = json.load(arquivo)
             for i in dados:
-                usuario = Usuario(i["Id"], i["Nome"], i["Idade"], i["E-mail"], i["Telefone"], i["Endereco"])
+                usuario = Usuario(i["Nome"], i["Idade"], i["E-mail"], i["Telefone"], i["Endereco"], i["Id"])
                 self.usuarios.append(usuario)
             self.proximo_ID_user = len(self.usuarios) + 1
         except FileNotFoundError:

@@ -1,5 +1,5 @@
 class Usuario:
-    def __init__(self, ide, nome, idade, email, telefone, endereco):
+    def __init__(self, nome, idade, email, telefone, endereco, ide=None):
         self.id = ide
         self.nome = nome
         self.idade = idade
